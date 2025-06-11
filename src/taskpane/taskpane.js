@@ -26,3 +26,42 @@ export async function run() {
   insertAt.appendChild(document.createTextNode(item.subject));
   insertAt.appendChild(document.createElement("br"));
 }
+
+Office.onReady(() => {
+  document.getElementById('myButton').onclick = () => {
+    const item = Office.context.mailbox.item;
+    // Get the subject of the current item
+    const subject = item.subject || "No subject";
+    document.getElementById('message').innerText = `Email subject: ${subject}`;
+    
+    // Get the body of the current item
+    const body = item.body;
+    body.getAsync("text", async (result) => {
+    if (result.status === Office.AsyncResultStatus.Succeeded) {
+        const bodyText = result.value;
+        document.getElementById('body').innerText = `Email body: ${bodyText}`;
+        fetch("http://localhost:5000/summarize", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify({ body: bodyText })
+        })
+        .then(response => response.json())
+        .then(data => {
+          if (data.summary) {
+            document.getElementById('summary').innerText = `Summary: ${data.summary}`;
+          } else {
+            document.getElementById('summary').innerText = "No summary returned.";
+          }
+        })
+        .catch(error => {
+          console.error("Fetch error:", error);
+          document.getElementById('summary').innerText = "Failed to contact server.";
+        });
+      } else {
+        document.getElementById('body').innerText = "Failed to get email body.";
+      }
+    });
+  };
+});
