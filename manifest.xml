@@ -4,8 +4,8 @@
   <Version>1.0.0.0</Version>
   <ProviderName>Contoso</ProviderName>
   <DefaultLocale>en-US</DefaultLocale>
-  <DisplayName DefaultValue="StateFarm-AISummarizer"/>
-  <Description DefaultValue="A template to get started."/>
+  <DisplayName DefaultValue="AIOutlookEmailSummarizer"/>
+  <Description DefaultValue="A summarization tool for Outlook emails."/>
   <IconUrl DefaultValue="https://localhost:3000/assets/icon-64.png"/>
   <HighResolutionIconUrl DefaultValue="https://localhost:3000/assets/icon-128.png"/>
   <SupportUrl DefaultValue="https://www.contoso.com/help"/>

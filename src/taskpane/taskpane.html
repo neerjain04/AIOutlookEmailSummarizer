@@ -4,23 +4,45 @@
 <!DOCTYPE html>
 <html>
 <head>
+    <!-- Mobile-responsive layout -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    
+    <!-- Character encoding -->
     <meta charset="utf-8" />
-    <title>State Farm AI Summarizer</title>
+    
+    <!-- Title shown in browser tab -->
+    <title>AI Outlook Email Summarizer</title>
+    
+    <!-- Required for Office Add-ins to access Office.js APIs -->
     <script src="https://appsforoffice.microsoft.com/lib/1/hosted/office.js"></script>
 
+    <!-- Link to external CSS for styling -->
     <link rel="stylesheet" href="taskpane.css" />
 </head>
+
 <body>
+  <!-- Main container to constrain width and style layout -->
   <div class="container">
-    <img src="../../assets/statefarm-logo.png" alt="State Farm Logo" class="logo" />
+  
+    <!-- Logo image for branding -->
+    <img src="../../assets/logo.png" alt="Logo" class="logo" />
+    
+    <!-- Header text -->
     <h2>Email Summary</h2>
+    
+    <!-- Summary display box -->
     <div class="summary-box" id="summary">
       Loading summary...
     </div>
+
+    <!-- Loading spinner (shown initially) -->
     <div id="spinner" class="spinner" style="display: block;"></div>
+
+    <!-- Button to copy summary to clipboard -->
     <button onclick="copySummary()">Copy to Clipboard</button>
-    </div>
+  </div>
+
+  <!-- Load taskpane logic -->
   <script src="taskpane.js"></script>
 </body>
 </html>

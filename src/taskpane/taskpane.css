@@ -1,31 +1,29 @@
-/* 
- * Copyright (c) Microsoft Corporation. All rights reserved. Licensed under the MIT license.
- * See LICENSE in the project root for license information.
- */
-
+/* === LOGO STYLING === */
 .logo {
-  display: block;
-  margin: 0 auto 1rem auto;
+  display: block;                  /* Center image horizontally */
+  margin: 0 auto 1rem auto;        /* Top/bottom spacing + horizontal centering */
   max-width: 150px;
-  height: auto;
+  height: auto;                    /* Keep aspect ratio */
 }
 
- body {
-  font-family: 'Segoe UI', sans-serif;
-  background-color: #f7f9fc;
-  color: #333;
+/* === BASE PAGE STYLING === */
+body {
+  font-family: 'Segoe UI', sans-serif; /* Clean, modern font */
+  background-color: #f7f9fc;           /* Light gray-blue background */
+  color: #333;                         /* Standard dark text */
   margin: 0;
   padding: 1rem;
 }
 
+/* === SPINNER LOADER === */
 .spinner {
-  border: 4px solid #f3f3f3; /* Light gray */
-  border-top: 4px solid #e51937; /* State Farm Red */
-  border-radius: 50%;
+  border: 4px solid #f3f3f3;           /* Outer border (gray) */
+  border-top: 4px solid #e51937;       /* Top border (red) for spin illusion */
+  border-radius: 50%;                  /* Make it a circle */
   width: 30px;
   height: 30px;
-  animation: spin 1s linear infinite;
-  margin: 10px auto;
+  animation: spin 1s linear infinite;  /* Continuous rotation */
+  margin: 10px auto;                   /* Center horizontally */
 }
 
 @keyframes spin {
@@ -33,33 +31,36 @@
   100% { transform: rotate(360deg); }
 }
 
+/* === MAIN CONTAINER === */
 .container {
   max-width: 400px;
-  margin: 2rem auto;
-  background: #fff;
+  margin: 2rem auto;                   /* Vertical spacing + center */
+  background: #fff;                    /* Card-like background */
   padding: 1.5rem;
-  border-radius: 12px;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  border-radius: 12px;                 /* Rounded corners */
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);  /* Soft shadow */
 }
 
-
+/* === HEADING === */
 h2 {
   font-size: 1.2rem;
   margin-bottom: 0.5rem;
-  color: #d00000;
+  color: #d00000;                      /* Dark red to match branding */
 }
 
+/* === SUMMARY BOX === */
 .summary-box {
   background-color: #fff;
   border: 1px solid #ddd;
-  border-left: 4px solid #d00000;
+  border-left: 4px solid #d00000;      /* Red accent on the left */
   border-radius: 8px;
   padding: 1rem;
-  box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+  box-shadow: 0 2px 4px rgba(0,0,0,0.05); /* Subtle inner shadow */
   margin-bottom: 1rem;
-  min-height: 80px;
+  min-height: 80px;                     /* Prevent layout shifts on short text */
 }
 
+/* === BUTTON STYLING === */
 button {
   background-color: #d00000;
   color: #fff;
@@ -72,5 +73,5 @@ button {
 }
 
 button:hover {
-  background-color: #a30000;
+  background-color: #a30000;           /* Darker red on hover */
 }
